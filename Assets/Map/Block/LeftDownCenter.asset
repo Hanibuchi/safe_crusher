@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d049106d4c1166a4a9e89ff5b771ac83, type: 3}
+  m_Name: LeftDownCenter
+  m_EditorClassIdentifier: 
+  mode: 0
+  fixedBuildings:
+  - position: {x: 2, y: 2}
+    prefab: {fileID: 3983652761580323245, guid: 4b4ef4b53080fff4fb0e8f2a06d00c97, type: 3}
+  randomBuildings: []
