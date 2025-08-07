@@ -23,7 +23,7 @@ public class ShopEntry : MonoBehaviour
 
         buyButton.onClick.RemoveAllListeners();
         buyButton.onClick.AddListener(OnBuyClicked);
-
+        Debug.Log("ccc");
         Refresh();
     }
 
@@ -31,8 +31,10 @@ public class ShopEntry : MonoBehaviour
     {
         if (purchased) return;
 
+        Debug.Log("bbb");
         if (PlayerGoldManager.Instance.GetCurrentGold() >= data.Prices[ShopManager.Instance.GetPurchaseCount(data.Type)])
         {
+            Debug.Log("aaa");
             purchased = true;
             ShopManager.Instance.Purchase(data.Type);
             onPurchased?.Invoke(); // 通知して再更新などを促す

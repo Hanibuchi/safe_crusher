@@ -32,11 +32,11 @@ public class Safe : MonoBehaviour
         ResetMaxHP();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void OnCollisionEnter(Collision collision)
     {
         DetectOther(collision.gameObject, collision.contacts[0].point);
     }
-    void OnTriggerEnter(Collider other)
+    public void OnTriggerEnter(Collider other)
     {
         DetectOther(other.gameObject, transform.position);
     }
@@ -135,4 +135,17 @@ public class Safe : MonoBehaviour
 
     public int GetCurrentHP() => currentHP;
     public int GetMaxHP() => maxHP;
+
+    public List<SubSafe> subSafes = new();
+    int unlockSubSafeCount = 0;
+
+    public void AddSubSafe()
+    {
+        if (subSafes.Count > unlockSubSafeCount)
+        {
+            Debug.Log("SetActiveTrue");
+            subSafes[unlockSubSafeCount].gameObject.SetActive(true);
+        }
+        unlockSubSafeCount++;
+    }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 public class ShopManager : MonoBehaviour
@@ -41,19 +42,20 @@ public class ShopManager : MonoBehaviour
     public void Purchase(ShopEntryType type)
     {
         if (!dataByType.ContainsKey(type)) return;
-
+        Debug.Log("aaa");
         var data = dataByType[type];
         if (PlayerGoldManager.Instance.GetCurrentGold() >= data.Prices[GetPurchaseCount(data.Type)])
         {
             PlayerGoldManager.Instance.SpendGold(data.Prices[purchaseCounts[type]]);
             purchaseCounts[type]++;
-
+            Debug.Log("aaa");
             ApplyUpgradeEffect(type);
             buySound.Play();
         }
     }
     private void ApplyUpgradeEffect(ShopEntryType type)
     {
+        Debug.Log("aa");
         switch (type)
         {
             case ShopEntryType.HPIncrease:
@@ -69,7 +71,8 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case ShopEntryType.AdditionalSafe:
-                // PlayerStats.Instance.AddArmor(1);
+                Debug.Log("additionalSafe shop");
+                Safe.Instance.AddSubSafe();
                 break;
 
             case ShopEntryType.MagnetRange:
@@ -77,7 +80,7 @@ public class ShopManager : MonoBehaviour
                 FragManager.Instance.goldAttractRange += 10;
                 break;
             case ShopEntryType.CarGradeUp:
-                // PlayerStats.Instance.IncreaseMagnetRange(1f);
+                CarAppearanceChanger.Instance.ChangeAppearance();
                 break;
 
             default:

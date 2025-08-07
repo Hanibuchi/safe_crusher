@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -46,13 +47,16 @@ public class CarHealth : MonoBehaviour
             invincibleTimer -= Time.deltaTime;
         }
 
-        // シールド回復タイマー
-        shieldRecoveryTimer += Time.deltaTime;
-        if (shieldRecoveryTimer >= shieldRecoveryTime && shieldCount > 0)
+        if (isShield)
         {
-            shieldRecoveryTimer = 0f;
-            shieldCount++;
-            shieldRecoverAudioSource.Play();
+            // シールド回復タイマー
+            shieldRecoveryTimer += Time.deltaTime;
+            if (shieldRecoveryTimer >= shieldRecoveryTime)
+            {
+                shieldRecoveryTimer = 0f;
+                SetShield(true);
+                shieldRecoverAudioSource.Play();
+            }
         }
     }
 
@@ -75,12 +79,12 @@ public class CarHealth : MonoBehaviour
 
         if (shieldCount > 0)
         {
-            shieldRecoverAudioSource.Play();
-            shieldCount--;
+            shieldDamageAudioSource.Play();
+            SetShield(false);
         }
         else
         {
-            currentHP--;
+            SetCurrentHP(currentHP - 1);
             damageAudioSource.Play();
             Debug.Log($"Damage taken! Current HP: {currentHP}");
 
@@ -124,15 +128,20 @@ public class CarHealth : MonoBehaviour
                 child.gameObject.AddComponent<BoxCollider>();
             }
 
-            rb.linearVelocity = (Random.insideUnitSphere.normalized + Vector3.up * upModifier) * explosionForce;
+            rb.linearVelocity = (UnityEngine.Random.insideUnitSphere.normalized + Vector3.up * upModifier) * explosionForce;
         }
         transform.DetachChildren();
 
         // 車本体にも吹き飛ばす力を加える
         Rigidbody carRb = GetComponent<Rigidbody>();
         carRb.constraints = RigidbodyConstraints.None;
-        carRb.linearVelocity = (Random.insideUnitSphere.normalized + Vector3.up * upModifier) * explosionForce;
+        carRb.linearVelocity = (UnityEngine.Random.insideUnitSphere.normalized + Vector3.up * upModifier) * explosionForce;
     }
+
+    /// <summary>
+    /// maxHP, currentHP
+    /// </summary>
+    public Action<int, int> OnHPChanged;
 
     // ===============================
     // 📣 外部公開用メソッドたち
@@ -141,6 +150,7 @@ public class CarHealth : MonoBehaviour
     public void SetCurrentHP(int hp)
     {
         currentHP = Mathf.Clamp(hp, 0, maxHP);
+        OnHPChanged?.Invoke(maxHP, currentHP);
     }
 
     public void SetMaxHP(int newMax)
@@ -156,17 +166,21 @@ public class CarHealth : MonoBehaviour
             currentHP = Mathf.Min(currentHP + difference, maxHP);
         else
             currentHP = Mathf.Min(currentHP, maxHP);
+
+        OnHPChanged?.Invoke(maxHP, currentHP);
     }
 
     public void ResetMaxHP()
     {
         maxHP = defaultMaxHP;
         currentHP = maxHP;
+        OnHPChanged?.Invoke(maxHP, currentHP);
     }
 
     public void RestoreFullHP()
     {
         currentHP = maxHP;
+        OnHPChanged?.Invoke(maxHP, currentHP);
     }
 
     public void SetInvincibleTime(float seconds)
@@ -178,10 +192,22 @@ public class CarHealth : MonoBehaviour
     {
         shieldRecoveryTime = Mathf.Max(0.1f, seconds);
     }
-
-    public void AddShield(int count = 1)
+    bool isShield;
+    public void AddShield()
     {
-        shieldCount += Mathf.Max(0, count);
+        isShield = true;
+        SetShield(true);
+    }
+
+    public Action<bool> OnShieldChanged;
+
+    public void SetShield(bool enabled)
+    {
+        if (enabled)
+            shieldCount = 1;
+        else
+            shieldCount = 0;
+        OnShieldChanged?.Invoke(enabled);
     }
 
     public int GetCurrentHP() => currentHP;
