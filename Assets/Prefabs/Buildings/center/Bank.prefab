@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4967059363930569094, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: m_Name
-      value: Building Variant
+      value: Bank
       objectReference: {fileID: 0}
     - target: {fileID: 5739092807565157180, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: m_LocalPosition.x
@@ -88,6 +88,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: a3c6b670ce22445bd914154818f55d53, type: 2}
+    - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
+      propertyPath: isBonus
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8649867961947171993, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
     m_RemovedGameObjects: []

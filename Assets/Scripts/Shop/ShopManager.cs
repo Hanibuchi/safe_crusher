@@ -57,15 +57,15 @@ public class ShopManager : MonoBehaviour
         switch (type)
         {
             case ShopEntryType.HPIncrease:
-                // PlayerStats.Instance.IncreaseSpeed(0.5f);
+                CarHealth.Instance.SetCurrentHP(CarHealth.Instance.GetCurrentHP() + 1);
                 break;
 
             case ShopEntryType.HandlingUpgrade:
-                // PlayerStats.Instance.IncreaseMaxHP(1);
+                CarController.Instance.handling += 50;
                 break;
 
             case ShopEntryType.DamageUpgrade:
-                // GoldManager.Instance.IncreaseMultiplier(0.2f);
+                FragManager.Instance.damageMultiplier += 0.2f;
                 break;
 
             case ShopEntryType.AdditionalSafe:
@@ -73,10 +73,8 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case ShopEntryType.MagnetRange:
-                // PlayerStats.Instance.IncreaseMagnetRange(1f);
-                break;
-            case ShopEntryType.BonusRateIncrease:
-                // PlayerStats.Instance.IncreaseMagnetRange(1f);
+                FragManager.Instance.isGoldAttractEnabled = true;
+                FragManager.Instance.goldAttractRange += 10;
                 break;
             case ShopEntryType.CarGradeUp:
                 // PlayerStats.Instance.IncreaseMagnetRange(1f);
@@ -99,6 +97,5 @@ public enum ShopEntryType
     DamageUpgrade,
     AdditionalSafe,
     MagnetRange,
-    BonusRateIncrease,
     CarGradeUp,
 }

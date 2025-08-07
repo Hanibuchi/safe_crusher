@@ -34,24 +34,34 @@ public class Safe : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        DetectOther(collision.gameObject, collision.contacts[0].point);
+    }
+    void OnTriggerEnter(Collider other)
+    {
+        DetectOther(other.gameObject, transform.position);
+    }
+    private void DetectOther(GameObject other, Vector3 pos)
+    {
         foreach (var damageTag in damageTags)
         {
-            if (collision.gameObject.CompareTag(damageTag))
+            if (other.CompareTag(damageTag))
             {
-                IDamageSource damageSource = collision.gameObject.GetComponent<IDamageSource>();
+                IDamageSource damageSource = other.GetComponent<IDamageSource>();
                 if (damageSource == null) return;
 
                 int damage = damageSource.GetDamage();
-                TakeDamage(damage, collision.contacts[0].point);
+                TakeDamage(damage, pos);
             }
         }
     }
+
 
     private void TakeDamage(int amount, Vector3 worldPos)
     {
         if (amount <= 0) return;
 
-        int oldHP = currentHP;
+        amount = (int)(FragManager.Instance.damageMultiplier * amount);
+
         currentHP = Mathf.Max(0, currentHP - amount);
         OnHPChanged?.Invoke(currentHP, maxHP);
 

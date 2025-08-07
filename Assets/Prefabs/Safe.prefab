@@ -113,6 +113,7 @@ MonoBehaviour:
   defaultMaxHP: 1000
   damageTags:
   - Building
+  - Explosion
   damageAudioSource: {fileID: 3614532514976681729}
   damageUICanvas: {fileID: 0}
   damageUIPrefab: {fileID: 7861088387846835479, guid: 86e3ab1b5c0d1d048bff2e88bf1dd365, type: 3}

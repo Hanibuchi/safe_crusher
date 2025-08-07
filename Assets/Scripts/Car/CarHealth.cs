@@ -14,7 +14,7 @@ public class CarHealth : MonoBehaviour
     [SerializeField] private int currentHP;
     [SerializeField] private int shieldCount = 0;
 
-    [SerializeField] private float invincibleTime = 1.0f;
+    [SerializeField] private float invincibleTime = 0.5f;
     private float invincibleTimer = 0f;
 
     [SerializeField] private float shieldRecoveryTime = 10.0f;

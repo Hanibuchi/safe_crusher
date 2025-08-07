@@ -69,6 +69,10 @@ PrefabInstance:
       value: BonusItem
       objectReference: {fileID: 0}
     - target: {fileID: 3494427216657792720, guid: f8b0001250a21f243b4d9046b4e2528b, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 3494427216657792720, guid: f8b0001250a21f243b4d9046b4e2528b, type: 3}
       propertyPath: m_TagString
       value: BonusItem
       objectReference: {fileID: 0}

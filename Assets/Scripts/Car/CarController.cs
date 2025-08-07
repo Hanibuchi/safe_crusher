@@ -7,13 +7,12 @@ public class CarController : MonoBehaviour
     private float currentSpeed = 0f;
 
     [SerializeField]
-    private float targetSpeed = 20f;
+    public float targetSpeed = 20f;
 
     [SerializeField]
     private float speedLerpRate = 0.9f; // 収束速度
 
-    [SerializeField]
-    private float handling = 100f; // ハンドリング性能
+    public float handling = 100f; // ハンドリング性能
 
     private AudioSource steeringAudioSource;
 
@@ -58,24 +57,6 @@ public class CarController : MonoBehaviour
     {
         // 前方に進む力を加える
         rb.linearVelocity = transform.forward * currentSpeed;
-    }
-
-    // 外部から速度の収束先を設定する
-    public void SetTargetSpeed(float newTargetSpeed)
-    {
-        targetSpeed = newTargetSpeed;
-    }
-
-    // 外部から収束速度を設定する
-    public void SetSpeedLerpRate(float newLerpRate)
-    {
-        speedLerpRate = newLerpRate;
-    }
-
-    // 外部からハンドリングを設定する
-    public void SetHandling(float newHandling)
-    {
-        handling = newHandling;
     }
 
     public void OnGameOver()

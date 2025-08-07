@@ -9,6 +9,7 @@ TagManager:
   - Car
   - Gold
   - BonusItem
+  - Explosion
   layers:
   - Default
   - TransparentFX
@@ -25,7 +26,7 @@ TagManager:
   - Building
   - Gold
   - Wire
-  - 
+  - Explosion
   - 
   - 
   - 

@@ -95,9 +95,15 @@ MonoBehaviour:
   destroyOnTags:
   - Safe
   - Car
+  - Explosion
   destroySound: {fileID: 8300000, guid: 5ff823f546b52574a931e1d9b44290a6, type: 3}
   destroyEffectPrefab: {fileID: 7463739186361440323, guid: 6538b82a5d7ab96468324703444e7925, type: 3}
   damage: 3
+  isDestroyed: 0
+  explosion: {fileID: 2537652332459504892, guid: 2ab7925800e3fc541a83f9accae066aa, type: 3}
+  explosionSound: {fileID: 8300000, guid: bb2e2714f962491428dcb0b38598b251, type: 3}
+  bonusItem: {fileID: 2800837454116147733, guid: e9f0ea1c1d6ca934d95dd278f97de89a, type: 3}
+  isBonus: 0
 --- !u!54 &7609487224757097652
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -74,6 +74,8 @@ public class Bonus : MonoBehaviour
 
         return result;
     }
+    [SerializeField] BonusData explosionRangeUp;
+    [SerializeField] BonusData explosionDamageUp;
 
     private void ApplyBonus(BonusData bonus)
     {
@@ -82,14 +84,48 @@ public class Bonus : MonoBehaviour
 
         switch (bonus.type)
         {
-            case BonusType.IncreaseHP:
-                Debug.Log("HP 増加！");
+            case BonusType.InvincibilityTimeUp:
+                CarHealth.Instance.SetInvincibleTime(CarHealth.Instance.GetInvincibleTime() + 0.5f);
                 break;
             case BonusType.DoubleGold:
-                Debug.Log("ゴールド 2 倍！");
+                GoldManager.Instance.goldMultiplier *= 2;
                 break;
-            case BonusType.SpeedUp:
-                Debug.Log("スピードアップ！");
+            case BonusType.ExplosiveBuildings:
+                FragManager.Instance.enableExplosion = true;
+                allBonuses.Add(explosionRangeUp);
+                allBonuses.Add(explosionDamageUp);
+                break;
+            case BonusType.ExplosionRangeUp:
+                FragManager.Instance.explosionSpeed *= 1.5f;
+                break;
+            case BonusType.ExplosionDamageUp:
+                FragManager.Instance.explosionDamage = (int)(FragManager.Instance.explosionDamage * 2);
+                break;
+            case BonusType.MaxSpeedUp:
+                CarController.Instance.targetSpeed *= 1.2f;
+                break;
+            case BonusType.AddMaxHP:
+                CarHealth.Instance.SetMaxHP(CarHealth.Instance.GetMaxHP() + 1);
+                CarHealth.Instance.RestoreFullHP();
+                break;
+            case BonusType.AddShield:
+                CarHealth.Instance.AddShield();
+                break;
+            case BonusType.BuildingDropGold:
+                FragManager.Instance.enableGoldDrop = true;
+                break;
+            // case BonusType.WireLengthUp:
+            //     WireRenderer.Instance.AddWire(5);
+            // break;
+            case BonusType.ShrinkCar:
+                CarHealth.Instance.gameObject.transform.localScale /= 2;
+                break;
+            case BonusType.Homing:
+                FragManager.Instance.isSafeHomingEnabled = true;
+                FragManager.Instance.safeHomingForce += 1000;
+                break;
+            case BonusType.BonusRateIncrease:
+                FragManager.Instance.bonusItemRate += 0.05f;
                 break;
         }
         selectCounts[bonus.type]++;
@@ -102,8 +138,17 @@ public class Bonus : MonoBehaviour
 
 public enum BonusType
 {
-    IncreaseHP,
-    DoubleGold,
-    SpeedUp,
-    // 他のボーナスタイプがあれば追加
+    InvincibilityTimeUp,     // 無敵時間延長
+    DoubleGold,              // ゴールド2倍
+    ExplosiveBuildings,      // 建物が爆発するように
+    ExplosionRangeUp,        // 爆発範囲増加
+    ExplosionDamageUp,        // 爆発範囲増加
+    MaxSpeedUp,              // 最高速度アップ
+    AddMaxHP,                // 最大HP追加 + 全回復
+    AddShield,               // シールド追加（時間経過で回復）
+    BuildingDropGold,        // 建物からもお金が出てくる
+    // WireLengthUp,            // ワイヤーが長くなる
+    ShrinkCar,               // 車体が半分になる
+    Homing,                  // ホーミング
+    BonusRateIncrease,
 }

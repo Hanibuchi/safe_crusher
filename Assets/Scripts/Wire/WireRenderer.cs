@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 [RequireComponent(typeof(LineRenderer))]
 public class WireRenderer : MonoBehaviour
@@ -9,9 +10,13 @@ public class WireRenderer : MonoBehaviour
     [Header("Safe")]
 
     [SerializeField] LineRenderer lineRenderer;
+    public static WireRenderer Instance;
 
     private void Awake()
     {
+        if (Instance != null)
+            Destroy(Instance);
+        Instance = this;
         CollectWireSegments();
     }
 
@@ -64,5 +69,20 @@ public class WireRenderer : MonoBehaviour
 
             connectedBody = nextJoint.connectedBody;
         }
+    }
+
+    [SerializeField] GameObject wire;
+    public void AddWire(int count)
+    {
+        var hinge = GetComponent<HingeJoint>();
+        Rigidbody rb = hinge.connectedBody;
+        for (int i = 0; i < count; i++)
+        {
+            var newHinge = Instantiate(wire, transform.position, Quaternion.identity).GetComponent<HingeJoint>();
+            newHinge.connectedBody = rb;
+            rb = newHinge.GetComponent<Rigidbody>();
+        }
+        hinge.connectedBody = rb;
+        CollectWireSegments();
     }
 }

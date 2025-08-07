@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Building : MonoBehaviour, IDamageSource
@@ -23,27 +24,50 @@ public class Building : MonoBehaviour, IDamageSource
 
     private void OnCollisionEnter(Collision collision)
     {
+        DetectOther(collision.gameObject, collision.contacts[0].point);
+    }
+    void OnTriggerEnter(Collider other)
+    {
+        DetectOther(other.gameObject, transform.position);
+    }
+
+    void DetectOther(GameObject other, Vector3 pos)
+    {
         if (isDestroyed) return;
 
-        string otherTag = collision.gameObject.tag;
+        string otherTag = other.tag;
 
         if (destroyOnTags.Contains(otherTag))
         {
-            DestroyBuilding(collision.contacts[0].point);
+            DestroyBuilding(pos);
         }
     }
+    [SerializeField] GameObject explosion;
+    [SerializeField] AudioClip explosionSound;
+    [SerializeField] GameObject bonusItem;
+    [SerializeField] bool isBonus = false;
 
     private void DestroyBuilding(Vector3 position)
     {
         isDestroyed = true;
 
-        // 効果音
-        if (destroySound != null)
-            AudioSource.PlayClipAtPoint(destroySound, Camera.main.transform.position);
 
-        // パーティクル生成
-        if (destroyEffectPrefab != null)
-            Instantiate(destroyEffectPrefab, position, Quaternion.identity);
+        if (!FragManager.Instance.enableExplosion)
+        {
+            // パーティクル生成
+            if (destroyEffectPrefab != null)
+                Instantiate(destroyEffectPrefab, position, Quaternion.identity);
+            // 効果音
+            if (destroySound != null)
+                AudioSource.PlayClipAtPoint(destroySound, Camera.main.transform.position);
+        }
+        else
+        {
+            if (explosion != null)
+                Instantiate(explosion, position, Quaternion.identity);
+            if (explosionSound != null)
+                AudioSource.PlayClipAtPoint(explosionSound, Camera.main.transform.position);
+        }
 
         // お金を落とす（FragManager が許可していれば）
         if (FragManager.Instance != null && FragManager.Instance.enableGoldDrop)
@@ -51,6 +75,11 @@ public class Building : MonoBehaviour, IDamageSource
             int goldAmount = Mathf.RoundToInt(damage * GoldManager.Instance.goldMultiplier);
             // 実際のゴールド生成は GoldManager に任せる
             GoldManager.Instance.SpawnGold(position, goldAmount);
+        }
+        
+        if (Random.value < FragManager.Instance.bonusItemRate || isBonus)
+        {
+            Instantiate(bonusItem, transform.position, Quaternion.identity);
         }
 
         if (MapGenerator.Instance != null)
