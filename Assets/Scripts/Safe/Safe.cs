@@ -66,8 +66,18 @@ public class Safe : MonoBehaviour
         // ダメージUI表示
         if (damageUIPrefab != null && damageUICanvas != null)
         {
-            Instantiate(damageUIPrefab, RectTransformUtility.WorldToScreenPoint(Camera.main, worldPos), Quaternion.identity, damageUICanvas.transform)
-                .GetComponent<DamageUI>()?.Setup(amount); // DamageUI に setup メソッドを想定
+            // ワールド座標にランダムなオフセットを加える（横と縦に少しずらす）
+            Vector3 randomOffset = new Vector3(
+                UnityEngine.Random.Range(-0.5f, 0.5f),  // X方向
+                UnityEngine.Random.Range(0.5f, 1.0f),  // Y方向（上方向に少しだけ大きめに）
+                UnityEngine.Random.Range(-0.5f, 0.5f)  // Z方向（立体感のために）
+            );
+
+            Vector3 offsetWorldPos = worldPos + randomOffset;
+
+            // UI生成
+            GameObject uiObj = Instantiate(damageUIPrefab, damageUICanvas.transform);
+            uiObj.GetComponent<DamageUI>()?.Setup(offsetWorldPos, amount);
         }
         if (currentHP <= 0)
         {

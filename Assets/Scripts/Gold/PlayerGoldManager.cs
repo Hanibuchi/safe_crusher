@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using unityroom.Api;
 
 public class PlayerGoldManager : MonoBehaviour
 {
@@ -37,6 +38,13 @@ public class PlayerGoldManager : MonoBehaviour
         {
             goldPickupAudioSource.PlayOneShot(goldPickupAudioSource.clip);
         }
+
+        UnityroomApiClient.Instance.SendScore(1, currentGold, ScoreboardWriteMode.HighScoreDesc);
+    }
+    public void SpendGold(int amount)
+    {
+        currentGold -= amount;
+        OnGoldChanged?.Invoke(currentGold);
     }
 
     /// <summary>
@@ -46,7 +54,7 @@ public class PlayerGoldManager : MonoBehaviour
     {
         return currentGold;
     }
-
+    //
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.CompareTag("Gold"))

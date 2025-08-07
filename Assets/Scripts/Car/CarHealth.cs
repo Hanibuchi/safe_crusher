@@ -105,7 +105,7 @@ public class CarHealth : MonoBehaviour
         }
         FollowCamera.Instance.SetTarget(null);
         Explode();
-        Debug.Log("Game Over!");
+        GameManager.Instance.GameOver();
     }
 
     [Header("explosion")]

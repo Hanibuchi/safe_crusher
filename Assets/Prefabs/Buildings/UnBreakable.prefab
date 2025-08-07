@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4967059363930569094, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: m_Name
-      value: Building Variant
+      value: UnBreakable
       objectReference: {fileID: 0}
     - target: {fileID: 5739092807565157180, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: m_LocalScale.x
@@ -86,6 +86,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: isDestroyed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7609487224757097652, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
+      propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
