@@ -19,7 +19,6 @@ public class ShopEntry : MonoBehaviour
         data = entryData;
         onPurchased = onPurchasedCallback;
 
-        priceText.text = $"${data.Price}";
         descriptionText.text = data.Description;
 
         buyButton.onClick.RemoveAllListeners();
@@ -32,7 +31,7 @@ public class ShopEntry : MonoBehaviour
     {
         if (purchased) return;
 
-        if (PlayerGoldManager.Instance.GetCurrentGold() >= data.Price)
+        if (PlayerGoldManager.Instance.GetCurrentGold() >= data.Prices[ShopManager.Instance.GetPurchaseCount(data.Type)])
         {
             purchased = true;
             ShopManager.Instance.Purchase(data.Type);
@@ -44,7 +43,19 @@ public class ShopEntry : MonoBehaviour
     {
         int count = ShopManager.Instance.GetPurchaseCount(data.Type);
         purchaseCountText.text = $"購入数: {count}";
-        buyButton.interactable = PlayerGoldManager.Instance.GetCurrentGold() >= data.Price;
+
+        if (count >= data.Prices.Count)
+        {
+            buyButton.interactable = false;
+            priceText.text = $"Max";
+            return;
+        }
+        else
+        {
+            var price = data.Prices[ShopManager.Instance.GetPurchaseCount(data.Type)];
+            buyButton.interactable = PlayerGoldManager.Instance.GetCurrentGold() >= price;
+            priceText.text = $"${price}";
+        }
         purchased = false;
     }
 }

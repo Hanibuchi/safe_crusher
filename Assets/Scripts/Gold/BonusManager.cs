@@ -10,6 +10,7 @@ public class Bonus : MonoBehaviour
     [SerializeField] private AudioSource bonusAudio;
     [SerializeField] private AudioSource selectAudio;
     [SerializeField] private List<BonusData> allBonuses;
+    Dictionary<BonusType, int> selectCounts = new();
 
     private void Awake()
     {
@@ -19,6 +20,10 @@ public class Bonus : MonoBehaviour
             return;
         }
         Instance = this;
+        foreach (var bonus in allBonuses)
+        {
+            selectCounts[bonus.type] = 0;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -73,6 +78,8 @@ public class Bonus : MonoBehaviour
     private void ApplyBonus(BonusData bonus)
     {
         if (selectAudio != null) selectAudio.Play();
+        if (bonus == null) return;
+
         switch (bonus.type)
         {
             case BonusType.IncreaseHP:
@@ -85,5 +92,18 @@ public class Bonus : MonoBehaviour
                 Debug.Log("スピードアップ！");
                 break;
         }
+        selectCounts[bonus.type]++;
+        if (selectCounts[bonus.type] >= bonus.maxCount)
+        {
+            allBonuses.Remove(bonus);
+        }
     }
+}
+
+public enum BonusType
+{
+    IncreaseHP,
+    DoubleGold,
+    SpeedUp,
+    // 他のボーナスタイプがあれば追加
 }

@@ -14,6 +14,7 @@ public class BonusMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI description1;
     [SerializeField] private TextMeshProUGUI description2;
     [SerializeField] private TextMeshProUGUI description3;
+    [SerializeField] private Button closeButton;
 
     private List<Button> buttons;
     private List<TextMeshProUGUI> descriptions;
@@ -24,20 +25,20 @@ public class BonusMenu : MonoBehaviour
     {
         buttons = new List<Button> { button1, button2, button3 };
         descriptions = new List<TextMeshProUGUI> { description1, description2, description3 };
+        closeButton?.onClick.AddListener(Close);
     }
-
+    Action<BonusData> callback;
     public void Open(List<BonusData> bonuses, Action<BonusData> onSelected)
     {
-        if (bonuses.Count != 3)
-        {
-            Debug.LogError("ボーナスは3つ必要です。");
-            return;
-        }
-
         bonusSelected = false;
+        callback = onSelected;
 
-        for (int i = 0; i < buttons.Count; i++)
+        foreach (var button in buttons)
+            button.transform.parent.gameObject.SetActive(false);
+
+        for (int i = 0; i < bonuses.Count; i++)
         {
+            if (i >= 3) return;
             int index = i;
 
             // 説明テキストは説明文
@@ -53,6 +54,11 @@ public class BonusMenu : MonoBehaviour
 
                 onSelected?.Invoke(bonuses[index]);
             });
+            buttons[i].transform.parent.gameObject.SetActive(true);
         }
+    }
+    public void Close()
+    {
+        callback.Invoke(null);
     }
 }

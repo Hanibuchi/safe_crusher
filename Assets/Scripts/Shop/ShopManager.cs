@@ -43,9 +43,9 @@ public class ShopManager : MonoBehaviour
         if (!dataByType.ContainsKey(type)) return;
 
         var data = dataByType[type];
-        if (PlayerGoldManager.Instance.GetCurrentGold() >= data.Price)
+        if (PlayerGoldManager.Instance.GetCurrentGold() >= data.Prices[GetPurchaseCount(data.Type)])
         {
-            PlayerGoldManager.Instance.SpendGold(data.Price);
+            PlayerGoldManager.Instance.SpendGold(data.Prices[purchaseCounts[type]]);
             purchaseCounts[type]++;
 
             ApplyUpgradeEffect(type);
@@ -56,27 +56,32 @@ public class ShopManager : MonoBehaviour
     {
         switch (type)
         {
-            case ShopEntryType.SpeedUpgrade:
+            case ShopEntryType.HPIncrease:
                 // PlayerStats.Instance.IncreaseSpeed(0.5f);
                 break;
 
-            case ShopEntryType.HPIncrease:
+            case ShopEntryType.HandlingUpgrade:
                 // PlayerStats.Instance.IncreaseMaxHP(1);
                 break;
 
-            case ShopEntryType.GoldMultiplier:
+            case ShopEntryType.DamageUpgrade:
                 // GoldManager.Instance.IncreaseMultiplier(0.2f);
                 break;
 
-            case ShopEntryType.ArmorBoost:
+            case ShopEntryType.AdditionalSafe:
                 // PlayerStats.Instance.AddArmor(1);
                 break;
 
             case ShopEntryType.MagnetRange:
                 // PlayerStats.Instance.IncreaseMagnetRange(1f);
                 break;
+            case ShopEntryType.BonusRateIncrease:
+                // PlayerStats.Instance.IncreaseMagnetRange(1f);
+                break;
+            case ShopEntryType.CarGradeUp:
+                // PlayerStats.Instance.IncreaseMagnetRange(1f);
+                break;
 
-            // 他のタイプも必要に応じて追加
             default:
                 Debug.LogWarning($"未実装のアップグレードタイプ: {type}");
                 break;
@@ -86,4 +91,14 @@ public class ShopManager : MonoBehaviour
     {
         return dataByType.TryGetValue(type, out var data) ? data : null;
     }
+}
+public enum ShopEntryType
+{
+    HPIncrease,
+    HandlingUpgrade,
+    DamageUpgrade,
+    AdditionalSafe,
+    MagnetRange,
+    BonusRateIncrease,
+    CarGradeUp,
 }

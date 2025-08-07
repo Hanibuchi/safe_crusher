@@ -40,7 +40,7 @@ public class ShopMenu : MonoBehaviour
     {
         foreach (var entry in entries)
         {
-            entry.Refresh();
+            entry?.Refresh();
         }
     }
 }
