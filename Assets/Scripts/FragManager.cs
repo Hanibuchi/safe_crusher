@@ -9,6 +9,7 @@ public class FragManager : MonoBehaviour
     public bool enableExplosion = false;
     public float explosionSpeed = 20;
     public int explosionDamage = 20;
+    public float maxSpeedMultipler = 1f;
     public float bonusItemRate = 0f;
     public float damageMultiplier = 1;
     public bool isGoldAttractEnabled = false;
@@ -18,12 +19,7 @@ public class FragManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
+        if (Instance != null && Instance != this) Destroy(Instance);
         Instance = this;
     }
 }

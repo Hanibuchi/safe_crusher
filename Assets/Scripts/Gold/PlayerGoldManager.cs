@@ -19,8 +19,7 @@ public class PlayerGoldManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
-            return;
+            Destroy(Instance);
         }
 
         Instance = this;

@@ -7,7 +7,7 @@ public class CarController : MonoBehaviour
     private float currentSpeed = 0f;
 
     [SerializeField]
-    public float targetSpeed = 20f;
+    public float targetSpeed = 0f;
 
     [SerializeField]
     private float speedLerpRate = 0.9f; // 収束速度
@@ -24,9 +24,9 @@ public class CarController : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(Instance);
-            return;
         }
         Instance = this;
+        enabled = false;
         rb = GetComponent<Rigidbody>();
         steeringAudioSource = gameObject.GetComponent<AudioSource>();
     }
@@ -50,13 +50,18 @@ public class CarController : MonoBehaviour
         // 回転処理
         transform.Rotate(Vector3.up, steerInput * handling * Time.deltaTime);
         // 速度収束
-        currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, speedLerpRate * Time.deltaTime);
+        currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed * FragManager.Instance.maxSpeedMultipler, speedLerpRate * Time.deltaTime);
     }
 
     private void FixedUpdate()
     {
         // 前方に進む力を加える
         rb.linearVelocity = transform.forward * currentSpeed;
+    }
+    
+    public void OnGameStart()
+    {
+        enabled = true;
     }
 
     public void OnGameOver()

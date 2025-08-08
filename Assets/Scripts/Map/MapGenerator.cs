@@ -29,7 +29,7 @@ public class MapGenerator : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null) Destroy(Instance);
+        if (Instance != null && Instance != this) Destroy(Instance);
         Instance = this;
 
     }

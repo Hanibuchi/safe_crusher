@@ -15,11 +15,7 @@ public class ShopManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (Instance != null && Instance != this) Destroy(Instance);
         Instance = this;
 
         foreach (var data in shopDataList)

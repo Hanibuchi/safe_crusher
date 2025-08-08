@@ -7,12 +7,7 @@ public class FollowCamera : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(Instance);
-            return;
-        }
-
+        if (Instance != null && Instance != this) Destroy(Instance);
         Instance = this;
     }
     [Header("追従対象（車）")]

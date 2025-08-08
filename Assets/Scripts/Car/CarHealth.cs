@@ -33,7 +33,6 @@ public class CarHealth : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(Instance);
-            return;
         }
         Instance = this;
         ResetMaxHP();

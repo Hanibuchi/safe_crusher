@@ -8,7 +8,7 @@ public class SafeHPUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI hpText;
 
 
-    private void Awake()
+    private void Start()
     {
         if (Safe.Instance == null)
         {

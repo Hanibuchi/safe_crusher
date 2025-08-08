@@ -56,7 +56,7 @@ public class ShopEntry : MonoBehaviour
         {
             var price = data.Prices[ShopManager.Instance.GetPurchaseCount(data.Type)];
             buyButton.interactable = PlayerGoldManager.Instance.GetCurrentGold() >= price;
-            priceText.text = $"${price}";
+            priceText.text = $"{price}G";
         }
         purchased = false;
     }

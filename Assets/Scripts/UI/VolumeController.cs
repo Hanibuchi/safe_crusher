@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GameHUDController : MonoBehaviour
+public class VolumeController : MonoBehaviour
 {
     [Header("UI Elements")]
     [SerializeField] private Slider volumeSlider;

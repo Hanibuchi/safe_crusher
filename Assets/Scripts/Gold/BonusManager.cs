@@ -16,8 +16,7 @@ public class Bonus : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
-            return;
+            Destroy(Instance);
         }
         Instance = this;
         foreach (var bonus in allBonuses)
@@ -102,7 +101,7 @@ public class Bonus : MonoBehaviour
                 FragManager.Instance.explosionDamage = (int)(FragManager.Instance.explosionDamage * 2);
                 break;
             case BonusType.MaxSpeedUp:
-                CarController.Instance.targetSpeed *= 1.2f;
+                FragManager.Instance.maxSpeedMultipler += 0.2f;
                 break;
             case BonusType.AddMaxHP:
                 CarHealth.Instance.SetMaxHP(CarHealth.Instance.GetMaxHP() + 1);

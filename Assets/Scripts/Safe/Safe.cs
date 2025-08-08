@@ -22,11 +22,7 @@ public class Safe : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (Instance != null && Instance != this) Destroy(Instance);
         Instance = this;
 
         ResetMaxHP();
@@ -95,6 +91,10 @@ public class Safe : MonoBehaviour
         }
     }
 
+    public void OnGameStart()
+    {
+        gameObject.GetComponent<Collider>().enabled = true;
+    }
 
     private void GameClear()
     {

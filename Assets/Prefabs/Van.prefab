@@ -118,6 +118,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3311355210074795490}
+    - targetCorrespondingSourceObject: {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3321552021267893788}
+    - targetCorrespondingSourceObject: {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9031179358300031065}
   m_SourcePrefab: {fileID: 100100000, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
 --- !u!1 &2629449196162258691 stripped
 GameObject:
@@ -185,7 +191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentSpeed: 0
-  targetSpeed: 20
+  targetSpeed: 0
   speedLerpRate: 0.9
   handling: 100
 --- !u!114 &3024148410042348496
@@ -727,6 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lineRenderer: {fileID: 8196811834216890496}
+  wire: {fileID: 1401122014874691325, guid: c16841e7ea6c9b9408881f5f88ba142e, type: 3}
 --- !u!120 &8196811834216890496
 LineRenderer:
   serializedVersion: 2
@@ -844,7 +851,7 @@ HingeJoint:
   serializedVersion: 3
   m_ConnectedBody: {fileID: 0}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: 0, y: 0, z: 1}
+  m_Anchor: {x: 0, y: 0, z: -1}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -899,9 +906,6 @@ MonoBehaviour:
     type: 2
     description: c
   - maxCount: 10
-    type: 4
-    description: c
-  - maxCount: 10
     type: 5
     description: c
   - maxCount: 10
@@ -909,23 +913,26 @@ MonoBehaviour:
     description: c
   - maxCount: 1
     type: 7
-    description: c
+    description: AddShield
   - maxCount: 10
     type: 8
     description: c
   - maxCount: 10
     type: 9
+    description: shrinkcar
+  - maxCount: 10
+    type: 11
     description: c
   - maxCount: 10
     type: 10
     description: c
   explosionRangeUp:
-    maxCount: 1
-    type: 0
+    maxCount: 10
+    type: 3
     description: 
   explosionDamageUp:
-    maxCount: 1
-    type: 0
+    maxCount: 10
+    type: 4
     description: 
 --- !u!82 &4938283224915951833
 AudioSource:
@@ -1152,4 +1159,72 @@ MonoBehaviour:
   goldLayer:
     serializedVersion: 2
     m_Bits: 8192
-  pullSpeed: 10
+  pullSpeed: 50
+--- !u!114 &3321552021267893788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2629449196162258691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c39607c6de631c4c9f24df0405e5be6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  carPrefabs:
+  - {fileID: 7769690492283750692, guid: f40e52a0c26735a46b681671fb2baa40, type: 3}
+  - {fileID: 8663673574762740106, guid: 3f83a5a9639ce0249ac0d7df9b8c40b9, type: 3}
+  - {fileID: 8886028446758582084, guid: 57a28346769724b3b8c20a10ef0edc67, type: 3}
+  - {fileID: 8160049463398649625, guid: 66f97e68ed002b74f8e181d1c3108e14, type: 3}
+  - {fileID: 8924721617483827851, guid: 50bc8a305f45f224abedbbaaa3046911, type: 3}
+  - {fileID: 9189002782948893723, guid: bf49b486ffae2c2429b4fd41e96023c3, type: 3}
+  - {fileID: 2634900756195477355, guid: a107403662659584f9413d0a586f375c, type: 3}
+  - {fileID: 6262635755001553110, guid: bfb45da033094461d83a9a6054ee4c55, type: 3}
+  - {fileID: 6452039197999972492, guid: 813df9801c30e63479934f054db68d12, type: 3}
+  - {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
+  meshFilter: {fileID: 8901101353494235511}
+  meshRenderer: {fileID: 7213308540175647556}
+--- !u!114 &9031179358300031065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2629449196162258691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 521c4fa98416fa04ca732f4fff486d01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hpSpeedList:
+  - hpRate: 0.9
+    speed: 20
+  - hpRate: 0.8
+    speed: 30
+  - hpRate: 0.7
+    speed: 40
+  - hpRate: 0.6
+    speed: 50
+  - hpRate: 0.5
+    speed: 60
+  - hpRate: 0.4
+    speed: 70
+  - hpRate: 0.3
+    speed: 80
+  - hpRate: 0.2
+    speed: 90
+  - hpRate: 0.1
+    speed: 100
+  - hpRate: 0
+    speed: 0
+--- !u!23 &7213308540175647556 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4543159005243683516, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
+  m_PrefabInstance: {fileID: 6563533481460937208}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &8901101353494235511 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 2346738693472614543, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
+  m_PrefabInstance: {fileID: 6563533481460937208}
+  m_PrefabAsset: {fileID: 0}
