@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody))]
 public class CarController : MonoBehaviour
@@ -18,6 +19,9 @@ public class CarController : MonoBehaviour
 
     private Rigidbody rb;
     public static CarController Instance;
+
+    // ← 追加：スマホボタンから渡す入力値
+    float steerInputMobile = 0f;
 
     private void Awake()
     {
@@ -49,6 +53,10 @@ public class CarController : MonoBehaviour
 
         // 入力取得
         float steerInput = Input.GetAxisRaw("Horizontal");
+        if (steerInput == 0f) // PCで入力ない場合だけスマホ入力を使う
+        {
+            steerInput = steerInputMobile;
+        }
 
         if (steerInput != 0f)
         {
@@ -85,4 +93,12 @@ public class CarController : MonoBehaviour
         if (steeringAudioSource.isPlaying)
             steeringAudioSource.Stop();
     }
+
+
+
+    // ← スマホボタンから呼ぶ用
+    public void OnLeftButtonDown() { steerInputMobile = -1f; }
+    public void OnLeftButtonUp() { steerInputMobile = 0f; }
+    public void OnRightButtonDown() { steerInputMobile = 1f; }
+    public void OnRightButtonUp() { steerInputMobile = 0f; }
 }

@@ -4,7 +4,6 @@ using TMPro;
 using naichilab;
 using System;
 using unityroom.Api;
-using TMPro.EditorUtilities;
 
 public class ResultUI : MonoBehaviour
 {

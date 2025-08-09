@@ -61,7 +61,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 15
   m_TargetDisplay: 0
 --- !u!114 &763625278313991601
 MonoBehaviour:
@@ -135,19 +135,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
-      propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
-      propertyPath: m_AnchorMin.y
+      propertyPath: m_AnchorMin.x
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_SizeDelta.x
@@ -187,11 +187,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 830
+      value: -132
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -490
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

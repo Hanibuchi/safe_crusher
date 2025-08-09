@@ -15,7 +15,6 @@ public class CarHPUI : MonoBehaviour
             CarHealth.Instance.OnShieldChanged += UpdateShieldUI;
         }
         UpdateHPUI(CarHealth.Instance.GetMaxHP(), CarHealth.Instance.GetCurrentHP());
-        UpdateShieldUI(CarHealth.Instance.GetShieldCount() > 0);
     }
 
     private void OnDestroy()
