@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.AssetImporters;
 using UnityEngine;
 
 public class Safe : MonoBehaviour
@@ -87,7 +89,10 @@ public class Safe : MonoBehaviour
         }
         if (currentHP <= 0)
         {
-            GameClear();
+            if (isCleared)
+                return;
+            isCleared = true;
+            StartCoroutine(GameClear());
         }
     }
 
@@ -95,11 +100,78 @@ public class Safe : MonoBehaviour
     {
         gameObject.GetComponent<Collider>().enabled = true;
     }
-
-    private void GameClear()
+    bool isCleared = false;
+    [SerializeField] AudioClip safeBreakClip;
+    [SerializeField] GameObject safeExplosion;
+    [SerializeField] float timeFromExplodeToGameEnd = 5f;
+    [SerializeField] float goldSpawnDuration = 1f;
+    [SerializeField] int spawnGold = 123;
+    [SerializeField] float interval = 0.2f;          // スポーン間隔
+    private IEnumerator GameClear()
     {
-        Debug.Log("[Safe] ゲームクリア！");
-        // ゲームマネージャーを呼ぶ・リザルト画面遷移など
+        GameManager.Instance.BGMStop();
+        GameManager.Instance.isRunning = false;
+        gameObject.GetComponent<Collider>().enabled = false;
+
+        // ゲームオーバー処理。必要に応じて書き換えてね
+        AudioSource.PlayClipAtPoint(safeBreakClip, Camera.main.transform.position);
+        // 爆発エフェクト生成
+        if (safeExplosion != null)
+        {
+            Instantiate(safeExplosion, transform.position, Quaternion.identity);
+        }
+        FollowCamera.Instance.SetTarget(null);
+        Explode();
+
+        float timer = 0f;
+        while (timer < goldSpawnDuration)
+        {
+            // スポーン位置：金庫の周囲にランダム
+            Vector3 spawnPos = transform.position + new Vector3(
+                UnityEngine.Random.Range(-2f, 2f),
+                UnityEngine.Random.Range(0f, 2f),
+                UnityEngine.Random.Range(-2f, 2f)
+            );
+
+            // ゴールド生成
+            GoldManager.Instance.SpawnGold(spawnPos, spawnGold);
+
+            // 待機して次へ
+            yield return new WaitForSeconds(interval);
+            timer += interval;
+        }
+
+        yield return new WaitForSeconds(timeFromExplodeToGameEnd);
+
+        GameManager.Instance.GameEnd();
+    }
+
+    [Header("explosion")]
+    public float explosionForce = 10f;
+    public float upModifier = 0.5f;
+    public void Explode()
+    {
+        // 子オブジェクトを個別に吹き飛ばす
+        foreach (Transform child in transform)
+        {
+            if (child.CompareTag("SafeChild"))
+            {
+                Destroy(child.gameObject);
+                continue;
+            }
+
+            if (child.TryGetComponent<Rigidbody>(out var rb))
+            {
+                rb.linearVelocity = (UnityEngine.Random.insideUnitSphere.normalized + Vector3.up * upModifier) * explosionForce;
+                rb.isKinematic = false;
+            }
+            if (child.TryGetComponent<Collider>(out var collider))
+            {
+                collider.isTrigger = false;
+            }
+
+        }
+        transform.DetachChildren();
     }
 
     // ===============================

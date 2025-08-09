@@ -266,12 +266,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: damage
-      value: 1000
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: isBonus
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
+      propertyPath: destroySound
+      value: 
+      objectReference: {fileID: 8300000, guid: 1fd31868d68903d4f9e2c4a3b7ef98f3, type: 3}
+    - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
+      propertyPath: explosionSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 1fd31868d68903d4f9e2c4a3b7ef98f3, type: 3}
+    - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
+      propertyPath: destroyEffectPrefab
+      value: 
+      objectReference: {fileID: 2218691759407971433, guid: 0e4a292187331704196af36895a60529, type: 3}
     m_RemovedComponents:
     - {fileID: 8649867961947171993, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
     - {fileID: 6912592619662235731, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}

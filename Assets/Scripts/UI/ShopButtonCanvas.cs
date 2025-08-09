@@ -16,12 +16,12 @@ public class ShopButtonCanvas : MonoBehaviour
     {
         shopMenu = Instantiate(shopMenuPrefab).GetComponent<ShopMenu>();
         shopMenu.Open(OnShopClosed);
-        Time.timeScale = 0f;
+        GameManager.Instance.PauseGame();
     }
 
     private void OnShopClosed()
     {
         Destroy(shopMenu.gameObject);
-        Time.timeScale = 1f;
+        GameManager.Instance.ResumeGame();
     }
 }

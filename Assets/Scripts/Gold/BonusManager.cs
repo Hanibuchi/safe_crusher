@@ -30,7 +30,7 @@ public class Bonus : MonoBehaviour
         if (other.CompareTag("BonusItem"))
         {
             if (bonusAudio != null) bonusAudio.Play();
-            Time.timeScale = 0f;
+            GameManager.Instance.PauseGame();
 
             ShowBonusMenu();
 
@@ -55,7 +55,7 @@ public class Bonus : MonoBehaviour
             ApplyBonus(selectedBonus);
 
             Destroy(menuInstance);
-            Time.timeScale = 1f;
+            GameManager.Instance.ResumeGame();
         });
     }
 
@@ -84,7 +84,7 @@ public class Bonus : MonoBehaviour
         switch (bonus.type)
         {
             case BonusType.InvincibilityTimeUp:
-                CarHealth.Instance.SetInvincibleTime(CarHealth.Instance.GetInvincibleTime() + 0.5f);
+                CarHealth.Instance.SetInvincibleTime(CarHealth.Instance.GetInvincibleTime() + 1f);
                 break;
             case BonusType.DoubleGold:
                 GoldManager.Instance.goldMultiplier *= 2;
@@ -95,13 +95,13 @@ public class Bonus : MonoBehaviour
                 allBonuses.Add(explosionDamageUp);
                 break;
             case BonusType.ExplosionRangeUp:
-                FragManager.Instance.explosionSpeed *= 1.5f;
+                FragManager.Instance.explosionSpeed += 5f;
                 break;
             case BonusType.ExplosionDamageUp:
-                FragManager.Instance.explosionDamage = (int)(FragManager.Instance.explosionDamage * 2);
+                FragManager.Instance.explosionDamage = (int)(FragManager.Instance.explosionDamage + 2);
                 break;
             case BonusType.MaxSpeedUp:
-                FragManager.Instance.maxSpeedMultipler += 0.2f;
+                FragManager.Instance.maxSpeedMultipler *= 1.5f;
                 break;
             case BonusType.AddMaxHP:
                 CarHealth.Instance.SetMaxHP(CarHealth.Instance.GetMaxHP() + 1);
@@ -124,7 +124,7 @@ public class Bonus : MonoBehaviour
                 FragManager.Instance.safeHomingForce += 1000;
                 break;
             case BonusType.BonusRateIncrease:
-                FragManager.Instance.bonusItemRate += 0.05f;
+                FragManager.Instance.bonusItemRate += 0.02f;
                 break;
         }
         selectCounts[bonus.type]++;

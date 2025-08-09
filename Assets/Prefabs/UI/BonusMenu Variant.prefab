@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -100,7 +100,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3686714346380553696}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -108,7 +108,7 @@ RectTransform:
   - {fileID: 704836921100390054}
   - {fileID: 955918341655203673}
   - {fileID: 8294940684073752189}
-  m_Father: {fileID: 4717160491936489349}
+  m_Father: {fileID: 9055058811157438263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -155,7 +155,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 4717160491936489349}
+    m_TransformParent: {fileID: 9055058811157438263}
     m_Modifications:
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_Pivot.x
@@ -207,15 +207,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4931819376322929214, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -244,6 +244,10 @@ PrefabInstance:
     - target: {fileID: 8041217055470107101, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_text
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8041217055470107101, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8607975850732912702, guid: cf6bc09ba3f3c5447ab0f3582e00f2a2, type: 3}
       propertyPath: m_Sprite
@@ -697,10 +701,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 482755550455542025, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 4210768788660875707, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4877425297304009773}
-    - targetCorrespondingSourceObject: {fileID: 482755550455542025, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 4210768788660875707, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6273174514426440333}
     m_AddedComponents:
@@ -708,11 +712,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4915958865493200769}
   m_SourcePrefab: {fileID: 100100000, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
---- !u!224 &4717160491936489349 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 482755550455542025, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
-  m_PrefabInstance: {fileID: 5171733140961603212}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7097143044194560493 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2718962629375182689, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
@@ -737,6 +736,11 @@ MonoBehaviour:
   description2: {fileID: 6691045479221533244}
   description3: {fileID: 2486770232790532888}
   closeButton: {fileID: 7769695764341101297}
+--- !u!224 &9055058811157438263 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4210768788660875707, guid: 03fefc9f646bd3746a3dcc2749a1cd02, type: 3}
+  m_PrefabInstance: {fileID: 5171733140961603212}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5407071477306115644
 PrefabInstance:
   m_ObjectHideFlags: 0

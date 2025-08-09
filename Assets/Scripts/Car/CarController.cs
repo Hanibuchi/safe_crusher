@@ -30,9 +30,23 @@ public class CarController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         steeringAudioSource = gameObject.GetComponent<AudioSource>();
     }
-
+    void Start()
+    {
+        GameManager.Instance.Paused += StopSteringAudio;
+    }
+    void StopSteringAudio()
+    {
+        if (steeringAudioSource.isPlaying)
+            steeringAudioSource.Stop();
+    }
+    void OnDestroy()
+    {
+        GameManager.Instance.Paused -= StopSteringAudio;
+    }
     private void Update()
     {
+        if (GameManager.Instance.IsPaused) return; // ここで完全に終了
+
         // 入力取得
         float steerInput = Input.GetAxisRaw("Horizontal");
 
@@ -51,6 +65,7 @@ public class CarController : MonoBehaviour
         transform.Rotate(Vector3.up, steerInput * handling * Time.deltaTime);
         // 速度収束
         currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed * FragManager.Instance.maxSpeedMultipler, speedLerpRate * Time.deltaTime);
+
     }
 
     private void FixedUpdate()
@@ -58,7 +73,7 @@ public class CarController : MonoBehaviour
         // 前方に進む力を加える
         rb.linearVelocity = transform.forward * currentSpeed;
     }
-    
+
     public void OnGameStart()
     {
         enabled = true;

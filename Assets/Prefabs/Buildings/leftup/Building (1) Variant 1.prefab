@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6955228061616062224, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}
       propertyPath: damage
-      value: 150
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8649867961947171993, guid: 5841bdad66c1d3d4aa1b9c7c602fe2ac, type: 3}

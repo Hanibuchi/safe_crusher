@@ -33,7 +33,7 @@ public class PlayerGoldManager : MonoBehaviour
         currentGold += amount;
         OnGoldChanged?.Invoke(currentGold);
         // 効果音再生（AudioSourceが設定されていれば）
-        if (goldPickupAudioSource != null && !goldPickupAudioSource.isPlaying)
+        if (goldPickupAudioSource != null)
         {
             goldPickupAudioSource.PlayOneShot(goldPickupAudioSource.clip);
         }

@@ -7,8 +7,8 @@ public class FragManager : MonoBehaviour
     public bool enableGoldDrop = false;
 
     public bool enableExplosion = false;
-    public float explosionSpeed = 20;
-    public int explosionDamage = 20;
+    public float explosionSpeed = 10;
+    public int explosionDamage = 4;
     public float maxSpeedMultipler = 1f;
     public float bonusItemRate = 0f;
     public float damageMultiplier = 1;

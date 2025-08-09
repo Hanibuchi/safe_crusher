@@ -69,6 +69,14 @@ public class WireRenderer : MonoBehaviour
             connectedBody = nextJoint.connectedBody;
         }
     }
+    public void Disable()
+    {
+        enabled = false;
+    }
+    public void Activate()
+    {
+        enabled = true;
+    }
 
     [SerializeField] GameObject wire;
     public void AddWire(int count)

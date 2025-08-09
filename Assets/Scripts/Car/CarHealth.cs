@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -46,7 +47,7 @@ public class CarHealth : MonoBehaviour
             invincibleTimer -= Time.deltaTime;
         }
 
-        if (isShield)
+        if (isShield && shieldCount <= 0)
         {
             // シールド回復タイマー
             shieldRecoveryTimer += Time.deltaTime;
@@ -80,6 +81,7 @@ public class CarHealth : MonoBehaviour
         {
             shieldDamageAudioSource.Play();
             SetShield(false);
+            shieldRecoveryTimer = 0f;
         }
         else
         {
@@ -89,15 +91,20 @@ public class CarHealth : MonoBehaviour
 
             if (currentHP <= 0)
             {
-                GameOver();
+                StartCoroutine(GameOver());
             }
         }
     }
 
-    private void GameOver()
+    [SerializeField] float timeFromExplodeToGameEnd = 5f;
+    private IEnumerator GameOver()
     {
+        GameManager.Instance.BGMStop();
         enabled = false;
+        GameManager.Instance.isRunning = false;
         GetComponent<CarController>()?.OnGameOver();
+        if (TryGetComponent(out HingeJoint component)) Destroy(component);
+        WireRenderer.Instance.Disable();
 
         // ゲームオーバー処理。必要に応じて書き換えてね
         AudioSource.PlayClipAtPoint(gameOverClip, Camera.main.transform.position);
@@ -108,7 +115,10 @@ public class CarHealth : MonoBehaviour
         }
         FollowCamera.Instance.SetTarget(null);
         Explode();
-        GameManager.Instance.GameOver();
+
+        yield return new WaitForSeconds(timeFromExplodeToGameEnd);
+
+        GameManager.Instance.GameEnd();
     }
 
     [Header("explosion")]

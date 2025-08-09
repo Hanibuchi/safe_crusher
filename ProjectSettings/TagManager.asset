@@ -10,6 +10,7 @@ TagManager:
   - Gold
   - BonusItem
   - Explosion
+  - SafeChild
   layers:
   - Default
   - TransparentFX

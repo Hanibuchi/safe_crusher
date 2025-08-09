@@ -42,12 +42,13 @@ public class GameManager : MonoBehaviour
         titleUI = Instantiate(titleUIPrefab).GetComponent<TitleUI>();
         volumeController = Instantiate(volumeCanvas).GetComponent<VolumeController>();
         DontDestroyOnLoad(volumeController.gameObject);
+        BGMStart();
     }
 
     public void GameStart()
     {
         titleUI?.Close();
-        if (bgmAudio != null && bgmAudio.isPlaying) bgmAudio.Stop(); // BGM停止
+        BGMStop();
 
         timeFromStartButtonPushedToCarStart = timeFromStartButtonPushedToCarStartAtFirst;
         StartCoroutine(SubGameStartCoroutine());
@@ -55,6 +56,7 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
+        BGMStop();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         timeFromStartButtonPushedToCarStart = timeFromStartButtonPushedToCarStartAtRestart;
         StartCoroutine(DelayedSubGameStart());
@@ -63,6 +65,14 @@ public class GameManager : MonoBehaviour
     {
         yield return null; // 1フレーム待ってから呼ぶ
         StartCoroutine(SubGameStartCoroutine());
+    }
+    public void BGMStart()
+    {
+        if (bgmAudio != null && !bgmAudio.isPlaying) bgmAudio.Play(); // BGM停止
+    }
+    public void BGMStop()
+    {
+        if (bgmAudio != null && bgmAudio.isPlaying) bgmAudio.Stop(); // BGM停止
     }
 
     [SerializeField] float timeFromStartButtonPushedToCarStartAtFirst = 4f;
@@ -74,6 +84,9 @@ public class GameManager : MonoBehaviour
     // ================================
     private IEnumerator SubGameStartCoroutine()
     {
+        isRunning = true;
+        isGameEnd = false;
+        ResumeGame();
         // エンジン音再生
         if (engineStartAudio != null)
         {
@@ -102,9 +115,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(timeFromCarStartToSafeActive);
         Safe.Instance?.OnGameStart();
 
-        // BGM再生
-        if (bgmAudio != null)
-            bgmAudio.Play();
+        BGMStart();
     }
 
     void Update()
@@ -117,7 +128,7 @@ public class GameManager : MonoBehaviour
     }
 
     private float elapsedTime = 0f;
-    private bool isRunning = true;
+    public bool isRunning = true;
     public float ElapsedTime => elapsedTime;
     public Action<float> OnTimeChanged;
 
@@ -126,10 +137,49 @@ public class GameManager : MonoBehaviour
         elapsedTime = 0f;
     }
 
+    bool isGameEnd = false;
     [SerializeField] GameObject gameOverMenu;
-    public void GameOver()
+    public void GameEnd()
     {
+        if (isGameEnd) return;//
+        isGameEnd = true;
+        PauseGame();
+        // ゲーム中のUIを削除
+        if (goldAndTimeUIInstance != null)
+            Destroy(goldAndTimeUIInstance.gameObject);
+        if (playerHPCanvasInstance != null)
+            Destroy(playerHPCanvasInstance.gameObject);
+        if (safeHealthUIInstance != null)
+            Destroy(safeHealthUIInstance.gameObject);
+        if (shopButtonUIInstance != null)
+            Destroy(shopButtonUIInstance.gameObject);
+
         var ui = Instantiate(gameOverMenu).GetComponent<ResultUI>();
         ui.Open(Safe.Instance.GetCurrentHP(), PlayerGoldManager.Instance.GetCurrentGold());
+
+    }
+
+    private bool isPaused = false;
+    public bool IsPaused => isPaused;
+    public void PauseGame()
+    {
+        if (!isPaused)
+        {
+            isPaused = true;
+            Time.timeScale = 0f;
+            // 必要に応じて：BGM停止・UI表示など
+            Paused?.Invoke();
+        }
+    }
+    public event Action Paused;
+
+    public void ResumeGame()
+    {
+        if (isPaused)
+        {
+            isPaused = false;
+            Time.timeScale = 1f;
+            // 必要に応じて：BGM再生・UI非表示など
+        }
     }
 }

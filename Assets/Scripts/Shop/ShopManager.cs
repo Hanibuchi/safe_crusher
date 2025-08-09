@@ -49,6 +49,9 @@ public class ShopManager : MonoBehaviour
             buySound.Play();
         }
     }
+    public float handlingIncrease = 10;
+    public float damageMultiplierIncrease = 0.1f;
+    public float magnetRangeIncrease = 5;
     private void ApplyUpgradeEffect(ShopEntryType type)
     {
         Debug.Log("aa");
@@ -59,11 +62,11 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case ShopEntryType.HandlingUpgrade:
-                CarController.Instance.handling += 50;
+                CarController.Instance.handling += handlingIncrease;
                 break;
 
             case ShopEntryType.DamageUpgrade:
-                FragManager.Instance.damageMultiplier += 0.2f;
+                FragManager.Instance.damageMultiplier += damageMultiplierIncrease;
                 break;
 
             case ShopEntryType.AdditionalSafe:
@@ -73,7 +76,7 @@ public class ShopManager : MonoBehaviour
 
             case ShopEntryType.MagnetRange:
                 FragManager.Instance.isGoldAttractEnabled = true;
-                FragManager.Instance.goldAttractRange += 10;
+                FragManager.Instance.goldAttractRange += magnetRangeIncrease;
                 break;
             case ShopEntryType.CarGradeUp:
                 CarAppearanceChanger.Instance.ChangeAppearance();

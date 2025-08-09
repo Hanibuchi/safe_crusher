@@ -8,6 +8,7 @@ public class ShopMenu : MonoBehaviour
     [SerializeField] private Transform entryParent;
     [SerializeField] private GameObject shopEntryPrefab;
     [SerializeField] private Button closeButton;
+    [SerializeField] Scrollbar scrollbar;
 
     private List<ShopEntry> entries = new List<ShopEntry>();
     private Action onClose;
@@ -34,6 +35,11 @@ public class ShopMenu : MonoBehaviour
 
         closeButton.onClick.RemoveAllListeners();
         closeButton.onClick.AddListener(() => onClose?.Invoke());
+
+    }
+    void Start()
+    {
+        scrollbar.value = 1;
     }
 
     private void UpdateAllEntries()
