@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683930735519063769, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.6
+      value: 16.21
       objectReference: {fileID: 0}
     - target: {fileID: 683930735519063769, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -114,9 +114,6 @@ PrefabInstance:
       addedObject: {fileID: 5014394306865667373}
     - targetCorrespondingSourceObject: {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 469993297045793896}
-    - targetCorrespondingSourceObject: {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 3311355210074795490}
     - targetCorrespondingSourceObject: {fileID: 9181701585240893179, guid: 350735ef3b951a54ba6ec49c663c667e, type: 3}
       insertIndex: -1
@@ -194,6 +191,10 @@ MonoBehaviour:
   targetSpeed: 0
   speedLerpRate: 0.9
   handling: 100
+  maxRollAngle: 20
+  carWidth: 0
+  rollLerpSpeed: 0.9
+  rollLerpSpeedToZero: 5
 --- !u!114 &3024148410042348496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,7 +236,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: bb683044c23cd50438d45fe475089c84, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.494
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -902,7 +903,7 @@ MonoBehaviour:
     description: "\u7121\u6575\u6642\u9593+1\u79D2"
   - maxCount: 10
     type: 1
-    description: "\u30B4\u30FC\u30EB\u30C9\u304C2\u500D\u306B\u306A\u308B\uFF01"
+    description: "\u30C9\u30ED\u30C3\u30D7\u3059\u308B\u30B4\u30FC\u30EB\u30C9\u304C2\u500D\u306B\u306A\u308B\uFF01"
   - maxCount: 1
     type: 2
     description: "\u5EFA\u7269\u304C\u7206\u767A\u3059\u308B\u3088\u3046\u306B\u306A\u308B\uFF01"
@@ -947,7 +948,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 7cc057bed53baf34799f52aab3c84800, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1044,7 +1045,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b83bf8726a7fac349a54389f0c57cda6, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1129,22 +1130,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &469993297045793896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2629449196162258691}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74850e5a2cfd82c4c9d6b98cef606246, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  goldLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  pullSpeed: 10
 --- !u!114 &3311355210074795490
 MonoBehaviour:
   m_ObjectHideFlags: 0

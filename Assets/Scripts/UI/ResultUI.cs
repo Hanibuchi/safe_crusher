@@ -111,14 +111,16 @@ public class ResultUI : MonoBehaviour
                           $"獲得金額 {_earnedGold}G\n" +
                           $"クリアタイム {_clearTimeStr}\n";
         }
-        UnityRoomTweet.TweetWithImage("safe_crusher", tweet, "unityroom", "unity1week", "金庫クラッシャー");
+        UnityRoomTweet.Tweet("safe_crusher", tweet, "unityroom", "unity1week", "ローグライク", "金庫クラッシャー");
     }
     private string Comment()
     {
         var remainingHPRate = (float)_remainingHP / Safe.Instance.GetMaxHP();
         if (remainingHPRate <= 0)
         {
-            if (_clearTime < 60)
+            if (_clearTime < 30)
+                return "神速クリア！最速の称号は君のものだ！";
+            else if (_clearTime < 60)
                 return "驚異の速さ！伝説に残るプレイだね！";
             else if (_clearTime < 120)
                 return "圧倒的なスピード！誰にも追いつけないよ！";

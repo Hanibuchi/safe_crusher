@@ -7,7 +7,6 @@ public class GoldMagnet : MonoBehaviour
 
     private void Update()
     {
-        if (!FragManager.Instance.isGoldAttractEnabled) return;
 
         float range = FragManager.Instance.goldAttractRange;
         Collider[] goldsInRange = Physics.OverlapSphere(transform.position, range, goldLayer);

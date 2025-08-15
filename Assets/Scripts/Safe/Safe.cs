@@ -119,7 +119,6 @@ public class Safe : MonoBehaviour
         {
             Instantiate(safeExplosion, transform.position, Quaternion.identity);
         }
-        FollowCamera.Instance.SetTarget(null);
         Explode();
 
         float timer = 0f;

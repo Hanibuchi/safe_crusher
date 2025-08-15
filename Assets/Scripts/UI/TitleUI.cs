@@ -89,6 +89,6 @@ public class TitleUI : MonoBehaviour
 
     private void OnStartButtonClicked()
     {
-        GameManager.Instance.GameStart();
+        GameManager.Instance.OnStartButtonClicked();
     }
 }

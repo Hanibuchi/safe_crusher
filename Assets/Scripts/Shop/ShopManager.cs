@@ -74,7 +74,6 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case ShopEntryType.MagnetRange:
-                FragManager.Instance.isGoldAttractEnabled = true;
                 FragManager.Instance.goldAttractRange += magnetRangeIncrease;
                 break;
             case ShopEntryType.CarGradeUp:

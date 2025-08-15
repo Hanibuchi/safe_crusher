@@ -15,6 +15,8 @@ public class CarController : MonoBehaviour
 
     public float handling = 100f; // ハンドリング性能
 
+
+
     private AudioSource steeringAudioSource;
 
     private Rigidbody rb;
@@ -22,6 +24,24 @@ public class CarController : MonoBehaviour
 
     // ← 追加：スマホボタンから渡す入力値
     float steerInputMobile = 0f;
+
+
+    [Header("ロール設定")]
+    [SerializeField] private float speedMaxRollAngleRatio = 0.3f; // 最大ロール角
+    [SerializeField] private float carWidth = 0f;      // 車幅（0なら自動取得）
+    [SerializeField] private float rollLerpSpeed = 0.9f; // ロール補間速度
+    [SerializeField] private float rollLerpSpeedToZero = 5f; // ロール補間速度
+    private float baseYPos; float yawAngle; // 車の向き(Y軸)
+    float currentRollAngle;
+
+    [SerializeField] private AudioSource hornAudioSource; // クラクション用
+    [SerializeField] private Vector2 hornIntervalRange = new Vector2(3f, 8f); // 次のクラクションまでの時間(ランダム)
+    [SerializeField] private float doubleHornDelay = 0.2f; // 2回目までの間隔
+
+    private float hornTimer = 0f;      // 次のクラクションまでの残り時間
+    private bool hornSecondPending = false; // 2回目を待っているかどうか
+    private float hornSecondTimer = 0f;     // 2回目の残り時間
+
 
     private void Awake()
     {
@@ -33,6 +53,18 @@ public class CarController : MonoBehaviour
         enabled = false;
         rb = GetComponent<Rigidbody>();
         steeringAudioSource = gameObject.GetComponent<AudioSource>();
+
+
+
+        // 自動幅取得（MeshRendererがある場合）
+        if (carWidth <= 0f)
+        {
+            var renderer = GetComponentInChildren<MeshRenderer>();
+            if (renderer != null)
+                carWidth = renderer.bounds.size.x;
+        }
+
+        baseYPos = transform.position.y;
     }
     void Start()
     {
@@ -49,7 +81,29 @@ public class CarController : MonoBehaviour
     }
     private void Update()
     {
-        if (GameManager.Instance.IsPaused) return; // ここで完全に終了
+        if (GameManager.Instance.IsPaused) return;
+
+        // --- クラクション処理 ---
+        if (!hornSecondPending)
+        {
+            hornTimer -= Time.deltaTime;
+            if (hornTimer <= 0f)
+            {
+                hornAudioSource.Play();
+                hornSecondPending = true;
+                hornSecondTimer = doubleHornDelay; // 2回目までの待ち時間
+            }
+        }
+        else
+        {
+            hornSecondTimer -= Time.deltaTime;
+            if (hornSecondTimer <= 0f)
+            {
+                hornAudioSource.Play();
+                hornSecondPending = false;
+                hornTimer = Random.Range(hornIntervalRange.x, hornIntervalRange.y); // 次の間隔をセット
+            }
+        }
 
         // 入力取得
         float steerInput = Input.GetAxisRaw("Horizontal");
@@ -69,8 +123,25 @@ public class CarController : MonoBehaviour
                 steeringAudioSource.Stop();
         }
 
-        // 回転処理
-        transform.Rotate(Vector3.up, steerInput * handling * Time.deltaTime);
+        // 進行方向(Y軸回転)
+        yawAngle += steerInput * handling * Time.deltaTime;
+
+        // ロール角補間
+        float targetRollAngle = -steerInput * currentSpeed * speedMaxRollAngleRatio;
+        if (targetRollAngle != 0)
+            currentRollAngle = Mathf.Lerp(currentRollAngle, targetRollAngle, rollLerpSpeed * Time.deltaTime);
+        else
+            currentRollAngle = Mathf.Lerp(currentRollAngle, targetRollAngle, rollLerpSpeedToZero * Time.deltaTime);
+
+        // 高さ補正
+        float heightOffset = Mathf.Abs(Mathf.Sin(currentRollAngle * Mathf.Deg2Rad)) * (carWidth / 2f);
+        Vector3 pos = transform.position;
+        pos.y = baseYPos + heightOffset;
+        transform.position = pos;
+
+        // 回転合成
+        transform.rotation = Quaternion.Euler(0f, yawAngle, currentRollAngle);
+
         // 速度収束
         currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed * FragManager.Instance.maxSpeedMultipler, speedLerpRate * Time.deltaTime);
 

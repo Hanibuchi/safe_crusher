@@ -19,9 +19,9 @@ public class Bonus : MonoBehaviour
             Destroy(Instance);
         }
         Instance = this;
-        foreach (var bonus in allBonuses)
+        foreach (BonusType bonus in Enum.GetValues(typeof(BonusType)))
         {
-            selectCounts[bonus.type] = 0;
+            selectCounts[bonus] = 0;
         }
     }
 
@@ -52,10 +52,10 @@ public class Bonus : MonoBehaviour
 
         bonusMenu.Open(options, (selectedBonus) =>
         {
-            ApplyBonus(selectedBonus);
-
             Destroy(menuInstance);
             GameManager.Instance.ResumeGame();
+
+            ApplyBonus(selectedBonus);
         });
     }
 

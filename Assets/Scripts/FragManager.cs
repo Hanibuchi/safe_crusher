@@ -12,7 +12,6 @@ public class FragManager : MonoBehaviour
     public float maxSpeedMultipler = 1f;
     public float bonusItemRate = 0f;
     public float damageMultiplier = 1;
-    public bool isGoldAttractEnabled = false;
     public float goldAttractRange = 0;
     public bool isSafeHomingEnabled = false;
     public float safeHomingForce = 0;

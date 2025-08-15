@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 56e4ea91e4d1f6748bcd8fc5d2898527
+guid: 8d32db3097c813f4187cb50a64ff13bb
 AudioImporter:
   externalObjects: {}
   serializedVersion: 8
@@ -21,11 +21,3 @@ AudioImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 318268
-  packageName: Visual Love BGM All-in-One Pack
-  packageVersion: 1.0.0
-  assetPath: Assets/Visual Love BGM All-in-One/13. Before Confession - Heartbeat
-    Hesitation.wav
-  uploadId: 751606

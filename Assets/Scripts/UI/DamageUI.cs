@@ -6,6 +6,8 @@ public class DamageUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI text;
     [SerializeField] private float duration = 1.0f;
     [SerializeField] private float floatSpeed = 1.0f;
+    [SerializeField] private float minFontSize = 32f; // 最小文字サイズ
+    [SerializeField] private float maxFontSize = 64f; // 最大文字サイズ
 
     private Vector3 targetWorldPos;
     private float timer = 0f;
@@ -20,6 +22,11 @@ public class DamageUI : MonoBehaviour
     {
         targetWorldPos = pos;
         text.text = $"{damage}";
+
+        // ダメージ値を1～200で正規化してフォントサイズ計算
+        float t = Mathf.InverseLerp(1f, 200f, damage);
+        text.fontSize = Mathf.Lerp(minFontSize, maxFontSize, t);
+
         Destroy(gameObject, duration); // 自動で消える
     }
 

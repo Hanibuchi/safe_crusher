@@ -27,6 +27,9 @@ public class GameManager : MonoBehaviour
     [Header("BGM/SE")]
     [SerializeField] private AudioSource bgmAudio;
     [SerializeField] private AudioSource engineStartAudio;
+    [SerializeField] private float delayToTutorial = 2f; // 秒数をInspectorで調整可能に
+
+    [SerializeField] GameObject tutorialPrefab;
 
     private void Awake()
     {
@@ -44,10 +47,20 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(volumeController.gameObject);
         BGMStart();
     }
+    public void OnStartButtonClicked()
+    {
+        StartCoroutine(StartSequence());
+    }
+
+    private System.Collections.IEnumerator StartSequence()
+    {
+        titleUI?.Close();
+        yield return new WaitForSeconds(delayToTutorial);
+        Instantiate(tutorialPrefab);
+    }
 
     public void GameStart()
     {
-        titleUI?.Close();
         BGMStop();
 
         timeFromStartButtonPushedToCarStart = timeFromStartButtonPushedToCarStartAtFirst;
